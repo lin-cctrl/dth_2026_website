@@ -71,6 +71,18 @@ Scammers could also move to private messages, unpaid posts or stolen verified ac
 
 <div class="reading-card">
 
+## Systems Thinking
+
+![Systems map of the AI investment scam](./assets/images/ai-investment-scam-system-map.png)
+
+*Figure 1. Systems map based on Retbøll (2026) and Politi (n.d.-b).*
+
+The reinforcing loop turns victims' payments into funds for more advertising, allowing the scam to reach more potential victims and generate further payments.
+
+</div>
+
+<div class="reading-card">
+
 ## Sources
 
 European Securities and Markets Authority. (2026). *Online finansiel svindel i en kunstig intelligens verden*. <https://www.esma.europa.eu/sites/default/files/2026-01/Online_financial_frauds_and_scams_in_an_AI_world_DA_DK.pdf>
@@ -80,5 +92,7 @@ Politi. (n.d.-a). *Undgå at blive svindlet med kunstig intelligens*. Retrieved 
 Politi. (n.d.-b). *Undgå investeringssvindel*. Retrieved December 8, 2026, from <https://politi.dk/digital-kriminalitet/forebyg-oekonomisk-svindel-paa-nettet-og-digital-kriminalitet/undgaa-investeringssvindel>
 
 Retbøll, F. Ø. (2026, July 9). *AI-genereret video: Mette Frederiksen og kendt finansmand deler ikke investeringstips*. TjekDet. <https://www.tjekdet.dk/svindel/mette-frederiksen-og-kendt-finansmand-deler-ikke-investeringstips>
+
+Nelson, D. (2020). *A smartphone displaying a security lock icon on a wooden desk with a succulent* [Photograph]. Unsplash. <https://unsplash.com/photos/ah-HeguOe9k>
 
 </div>

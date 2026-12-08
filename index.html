@@ -77,7 +77,7 @@
     <header>
       <div id="navBar" class="flex defaultPageMargin">
         <a class="blueText" href="./index.html?page=page_one">
-           Assignment 2: Lin's Website and Open Source
+           Assignment 2 & 3: Lin's Website 
         </a>
 
         <nav aria-label="Main navigation">
@@ -139,6 +139,7 @@
 <script>
   (() => {
     const page = new URLSearchParams(window.location.search).get("page");
+    document.body.dataset.page = page || "page_one";
     const carousel = document.getElementById("topicCarousel");
 
     if (!carousel) return;

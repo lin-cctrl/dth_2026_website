@@ -37,24 +37,45 @@ body {
 
   background-color: #f6f7fb;
   background-image:
-    radial-gradient(circle, #dce3ec 0.6px, transparent 0.8px),
     radial-gradient(
-      ellipse at 0 400px,
-      var(--accent-soft),
-      transparent 700px
+      circle,
+      rgba(23, 36, 59, 0.055) 0.6px,
+      transparent 0.8px
+    ),
+    radial-gradient(
+      ellipse 85% 38% at -15% 12%,
+      var(--accent-soft) 0%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 80% 36% at 115% 50%,
+      var(--accent-soft) 0%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 85% 38% at -12% 92%,
+      var(--accent-soft) 0%,
+      transparent 75%
     );
 
-  background-size: 30px 30px, 100% 100%;
-  background-repeat: repeat, no-repeat;
+  background-size:
+    32px 32px,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+
+  background-repeat:
+    repeat,
+    no-repeat,
+    no-repeat,
+    no-repeat;
 
   font: 400 17px/1.85 var(--projectFont);
 }
 
-/* Page-specific accents and existing photographs */
+/* Page-specific accents and photographs */
 
-body:has(
-  #topicCarousel[aria-label="Disadvantages of open source software"]
-) {
+body[data-page="page_two"] {
   --accent: #ac4931;
   --accent-soft: #fff0e8;
   --accent-border: #e7b5a2;
@@ -63,14 +84,22 @@ body:has(
   --hero-position: center 48%;
 }
 
-body:has(
-  #topicCarousel[aria-label="Taguette workflow"]
-) {
+body[data-page="page_three"] {
   --accent: #7152b3;
   --accent-soft: #f1ecfc;
   --accent-border: #cab9ec;
 
   --hero-image: url("./images/photo-research-notes.png");
+  --hero-position: center 52%;
+}
+
+body[data-page="page_four"] {
+  --accent: #356f9e;
+  --accent-soft: #eaf3fa;
+  --accent-border: #b2cfe3;
+  --signal: #d29a43;
+
+  --hero-image: url("./images/photo-ai-scam-security.png");
   --hero-position: center 52%;
 }
 
@@ -189,9 +218,10 @@ header {
 
 /* Highlight the current page */
 
-body:not(:has(#topicCarousel[aria-label="Disadvantages of open source software"])):not(:has(#topicCarousel[aria-label="Taguette workflow"])) .navLink[href$="page=page_one"],
-body:has(#topicCarousel[aria-label="Disadvantages of open source software"]) .navLink[href$="page=page_two"],
-body:has(#topicCarousel[aria-label="Taguette workflow"]) .navLink[href$="page=page_three"] {
+body[data-page="page_one"] .navLink[href$="page=page_one"],
+body[data-page="page_two"] .navLink[href$="page=page_two"],
+body[data-page="page_three"] .navLink[href$="page=page_three"],
+body[data-page="page_four"] .navLink[href$="page=page_four"] {
   color: var(--accent);
   background: var(--accent-soft);
   box-shadow: inset 0 0 0 1px var(--accent-border);
@@ -489,26 +519,84 @@ body:has(#topicCarousel[aria-label="Taguette workflow"]) .navLink[href$="page=pa
   margin-bottom: 18px;
 }
 
+/* Page four supporting cards; the existing banner remains unchanged */
+
+body[data-page="page_four"] .system-map-card {
+  max-width: 1080px;
+  padding: 40px;
+
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--white), var(--white)) padding-box,
+    linear-gradient(
+      135deg,
+      var(--accent-border),
+      var(--signal)
+    ) border-box;
+}
+
+body[data-page="page_four"] .system-map-card img {
+  width: 100%;
+  margin-top: 28px;
+  background: var(--white);
+}
+
+body[data-page="page_four"] .sources-card {
+  max-width: 760px;
+  padding: 28px 34px;
+
+  border-top-width: 1px;
+  background: rgba(255, 255, 255, 0.78);
+
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+body[data-page="page_four"] .sources-card h2 {
+  font-size: 21px;
+}
+
 /* Character counts */
 
-#charCount,
-#writingCounts {
+#charCount {
   max-width: 840px;
-  margin: 0 auto 42px;
-  padding: 16px 22px;
+  margin: 0 auto 32px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: right;
+}
+
+#writingCounts,
+#writingCounts:hover {
+  width: fit-content;
+  max-width: 100%;
+  margin:
+    0
+    max(0px, calc((100% - 840px) / 2))
+    32px
+    auto;
+  padding: 14px 20px;
 
   border: 1px solid var(--border);
+  border-top: 2px solid var(--accent-border);
   border-radius: 14px;
 
   color: var(--muted);
   background: var(--white);
-  font-size: 13px;
-  line-height: 1.9;
+  box-shadow: 0 4px 16px #17243b06;
+
+  font-size: 12px;
+  line-height: 1.85;
   text-align: right;
+
+  animation: none !important;
+  transform: none !important;
+  transition: none;
 }
 
 #writingCounts span {
   color: var(--accent);
+  font-size: 14px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -651,7 +739,7 @@ body:has(#topicCarousel[aria-label="Taguette workflow"]) .navLink[href$="page=pa
   box-shadow: none;
 }
 
-/* Font-independent arrows with the existing outward adjustment */
+/* Font-independent arrows */
 
 #carouselBtnLeft,
 #carouselBtnRight {
@@ -910,6 +998,7 @@ footer {
   #bannerShadow {
     min-height: 260px;
     padding: 38px 26px;
+
     background: linear-gradient(
       90deg,
       #f6f7fbf5,
@@ -957,10 +1046,14 @@ footer {
     font-size: 21px;
   }
 
-  #charCount,
-  #writingCounts {
-    padding: 14px 18px;
-    font-size: 12px;
+  #writingCounts,
+  #writingCounts:hover {
+    padding: 12px 16px;
+    font-size: 11px;
+  }
+
+  #writingCounts span {
+    font-size: 13px;
   }
 
   #topicCarousel {
@@ -992,6 +1085,14 @@ footer {
   #carouselBtnContainer {
     margin-top: 20px;
   }
+
+  body[data-page="page_four"] .system-map-card {
+    padding: 24px 18px;
+  }
+
+  body[data-page="page_four"] .sources-card {
+    padding: 24px 20px;
+  }
 }
 
 /* Reduced-motion preferences */
@@ -1015,146 +1116,4 @@ footer {
   .navLink:hover {
     transform: none !important;
   }
-}
-
-/* Character count card: matching design without hover motion */
-
-#writingCounts {
-  width: 100%;
-  max-width: 840px;
-  margin: 0 auto 42px;
-  padding: 32px 40px;
-
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--accent-border);
-  border-radius: 22px;
-
-  color: var(--muted);
-  background: var(--white);
-  box-shadow:
-    0 8px 28px #17243b07,
-    0 1px 3px #17243b04;
-
-  font-size: 14px;
-  line-height: 2;
-  text-align: right;
-
-  animation: none !important;
-  transform: none !important;
-  transition: none;
-}
-
-#writingCounts span {
-  color: var(--accent);
-  font-size: 16px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Keep the appearance unchanged on hover */
-
-#writingCounts:hover {
-  border-color: var(--border);
-  border-top-color: var(--accent-border);
-  background: var(--white);
-
-  box-shadow:
-    0 8px 28px #17243b07,
-    0 1px 3px #17243b04;
-}
-
-/* Mobile spacing */
-
-@media (max-width: 760px) {
-  #writingCounts {
-    padding: 24px 22px;
-    border-radius: 18px;
-    font-size: 13px;
-  }
-
-  #writingCounts span {
-    font-size: 15px;
-  }
-}
-
-/* Soft ambient background with a quiet reading area */
-
-body {
-  background-color: #f6f7fb;
-
-  background-image:
-    radial-gradient(
-      circle,
-      rgba(23, 36, 59, 0.055) 0.6px,
-      transparent 0.8px
-    ),
-    radial-gradient(
-      ellipse 85% 38% at -15% 12%,
-      var(--accent-soft) 0%,
-      transparent 75%
-    ),
-    radial-gradient(
-      ellipse 80% 36% at 115% 50%,
-      var(--accent-soft) 0%,
-      transparent 75%
-    ),
-    radial-gradient(
-      ellipse 85% 38% at -12% 92%,
-      var(--accent-soft) 0%,
-      transparent 75%
-    );
-
-  background-size:
-    32px 32px,
-    100% 100%,
-    100% 100%,
-    100% 100%;
-
-  background-repeat:
-    repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat;
-}
-
-/* Compact, stationary character count card */
-
-#writingCounts,
-#writingCounts:hover {
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto 32px;
-  padding: 14px 20px;
-
-  border: 1px solid var(--border);
-  border-top: 2px solid var(--accent-border);
-  border-radius: 14px;
-
-  background: var(--white);
-  box-shadow: 0 4px 16px #17243b06;
-
-  font-size: 12px;
-  line-height: 1.85;
-  text-align: right;
-
-  animation: none !important;
-  transform: none !important;
-  transition: none;
-}
-
-#writingCounts span {
-  color: var(--accent);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-/* Align the compact count card with the reading cards */
-
-#writingCounts,
-#writingCounts:hover {
-  margin:
-    0
-    max(0px, calc((100% - 840px) / 2))
-    32px
-    auto;
 }
