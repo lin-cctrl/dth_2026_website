@@ -85,6 +85,7 @@
             <li><a class="navLink" href="./index.html?page=page_one">Advantages</a></li>
             <li><a class="navLink" href="./index.html?page=page_two">Disadvantages</a></li>
             <li><a class="navLink" href="./index.html?page=page_three">Taguette</a></li>
+            <li><a class="navLink" href="./index.html?page=page_four">Scams, AI & Security</a></li>
           </ul>
         </nav>
       </div>
@@ -138,43 +139,74 @@
 <script>
   (() => {
     const page = new URLSearchParams(window.location.search).get("page");
+    const carousel = document.getElementById("topicCarousel");
+
+    if (!carousel) return;
+
+    /* Page four does not use the Assignment 2 carousel. */
+    if (page === "page_four") {
+      carousel.hidden = true;
+      return;
+    }
+
     if (page !== "page_two" && page !== "page_three") return;
 
-    const carousel = document.getElementById("topicCarousel");
     const isTaguette = page === "page_three";
 
     const cards = isTaguette
       ? [
-          ["Import documents", "carousel-taguette-import.png",
-           "Documents being added to one project",
-           "Bring policy documents into one project."],
-          ["Code passages", "carousel-taguette-coding.png",
-           "Highlighted text with climate adaptation and food security tags",
-           "Highlight excerpts and assign thematic tags."],
-          ["Compare and export", "carousel-taguette-compare.png",
-           "Two sets of highlighted passages and an export symbol",
-           "Compare passages across documents and export the results."]
+          [
+            "Import documents",
+            "carousel-taguette-import.png",
+            "Documents being added to one project",
+            "Bring policy documents into one project."
+          ],
+          [
+            "Code passages",
+            "carousel-taguette-coding.png",
+            "Highlighted text with climate adaptation and food security tags",
+            "Highlight excerpts and assign thematic tags."
+          ],
+          [
+            "Compare and export",
+            "carousel-taguette-compare.png",
+            "Two sets of highlighted passages and an export symbol",
+            "Compare passages across documents and export the results."
+          ]
         ]
       : [
-          ["Maintenance and support", "carousel-maintenance-support.png",
-           "An issue list beside a clock",
-           "When maintainers have limited time, users may have to wait for help."],
-          ["Security updates", "carousel-security-updates.png",
-           "A shield with a software patch",
-           "A security fix only helps once it is installed."],
-          ["File compatibility", "carousel-file-compatibility.png",
-           "Two document previews with different layouts",
-           "Check whether the layout changes after converting a document."]
+          [
+            "Maintenance and support",
+            "carousel-maintenance-support.png",
+            "An issue list beside a clock",
+            "When maintainers have limited time, users may have to wait for help."
+          ],
+          [
+            "Security updates",
+            "carousel-security-updates.png",
+            "A shield with a software patch",
+            "A security fix only helps once it is installed."
+          ],
+          [
+            "File compatibility",
+            "carousel-file-compatibility.png",
+            "Two document previews with different layouts",
+            "Check whether the layout changes after converting a document."
+          ]
         ];
 
     carousel.hidden = false;
+
     carousel.setAttribute(
       "aria-label",
-      isTaguette ? "Taguette workflow" : "Disadvantages of open source software"
+      isTaguette
+        ? "Taguette workflow"
+        : "Disadvantages of open source software"
     );
 
     carousel.querySelectorAll(".carouselArt").forEach((article, i) => {
       const [title, file, alt, description] = cards[i];
+
       article.querySelector("h3").textContent = title;
 
       const image = article.querySelector("img");
@@ -185,6 +217,7 @@
     });
   })();
 </script>
+</main>
     </main>
 
 <footer>
