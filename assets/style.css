@@ -93,7 +93,8 @@ body[data-page="page_three"] {
   --hero-position: center 52%;
 }
 
-body[data-page="page_four"] {
+body[data-page="page_four"],
+body[data-page="page_five"] {
   --accent: #356f9e;
   --accent-soft: #eaf3fa;
   --accent-border: #b2cfe3;
@@ -221,7 +222,8 @@ header {
 body[data-page="page_one"] .navLink[href$="page=page_one"],
 body[data-page="page_two"] .navLink[href$="page=page_two"],
 body[data-page="page_three"] .navLink[href$="page=page_three"],
-body[data-page="page_four"] .navLink[href$="page=page_four"] {
+body[data-page="page_four"] .navLink[href$="page=page_four"],
+body[data-page="page_five"] .navLink[href$="page=page_five"] {
   color: var(--accent);
   background: var(--accent-soft);
   box-shadow: inset 0 0 0 1px var(--accent-border);
@@ -519,9 +521,10 @@ body[data-page="page_four"] .navLink[href$="page=page_four"] {
   margin-bottom: 18px;
 }
 
-/* Page four supporting cards; the existing banner remains unchanged */
+/* Assignment 3 supporting cards; the banners remain unchanged */
 
-body[data-page="page_four"] .system-map-card {
+body[data-page="page_four"] .system-map-card,
+body[data-page="page_five"] .system-map-card {
   max-width: 1080px;
   padding: 40px;
 
@@ -535,13 +538,15 @@ body[data-page="page_four"] .system-map-card {
     ) border-box;
 }
 
-body[data-page="page_four"] .system-map-card img {
+body[data-page="page_four"] .system-map-card img,
+body[data-page="page_five"] .system-map-card img {
   width: 100%;
   margin-top: 28px;
   background: var(--white);
 }
 
-body[data-page="page_four"] .sources-card {
+body[data-page="page_four"] .sources-card,
+body[data-page="page_five"] .sources-card {
   max-width: 760px;
   padding: 28px 34px;
 
@@ -552,7 +557,8 @@ body[data-page="page_four"] .sources-card {
   line-height: 1.75;
 }
 
-body[data-page="page_four"] .sources-card h2 {
+body[data-page="page_four"] .sources-card h2,
+body[data-page="page_five"] .sources-card h2 {
   font-size: 21px;
 }
 
@@ -601,7 +607,7 @@ body[data-page="page_four"] .sources-card h2 {
   font-variant-numeric: tabular-nums;
 }
 
-/* Carousel layout: preserve the existing JavaScript hooks */
+/* Carousel layout */
 
 #topicCarousel {
   max-width: 1080px;
@@ -1086,11 +1092,13 @@ footer {
     margin-top: 20px;
   }
 
-  body[data-page="page_four"] .system-map-card {
+  body[data-page="page_four"] .system-map-card,
+  body[data-page="page_five"] .system-map-card {
     padding: 24px 18px;
   }
 
-  body[data-page="page_four"] .sources-card {
+  body[data-page="page_four"] .sources-card,
+  body[data-page="page_five"] .sources-card {
     padding: 24px 20px;
   }
 }

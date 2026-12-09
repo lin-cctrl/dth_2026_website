@@ -85,7 +85,8 @@
             <li><a class="navLink" href="./index.html?page=page_one">Advantages</a></li>
             <li><a class="navLink" href="./index.html?page=page_two">Disadvantages</a></li>
             <li><a class="navLink" href="./index.html?page=page_three">Taguette</a></li>
-            <li><a class="navLink" href="./index.html?page=page_four">Scams, AI & Security</a></li>
+            <li><a class="navLink" href="./index.html?page=page_four">AI Scam: Case</a></li>
+            <li><a class="navLink" href="./index.html?page=page_five">AI Scam: Response</a></li>
           </ul>
         </nav>
       </div>
@@ -144,8 +145,8 @@
 
     if (!carousel) return;
 
-    /* Page four does not use the Assignment 2 carousel. */
-    if (page === "page_four") {
+    /* Page four&five does not use the Assignment 2 carousel. */
+    if (page === "page_four" || page === "page_five") {
       carousel.hidden = true;
       return;
     }
